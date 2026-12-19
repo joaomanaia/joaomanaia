@@ -38,7 +38,14 @@ interface Props {
   }
 }
 
-const { title = "João Manaia", description, openGraph, twitter, locale, schema } = Astro.props as Props
+const {
+  title = "João Manaia",
+  description,
+  openGraph,
+  twitter,
+  locale,
+  schema,
+} = Astro.props as Props
 
 const currentLocale = locale ?? getLocaleFromUrl(Astro.url)
 const siteUrl = (Astro.site?.toString() ?? "https://joaomanaia.dev").replace(/\/$/, "")
@@ -73,6 +80,37 @@ const resolvedSchema =
 <!doctype html>
 <html lang={currentLocale}>
   <head>
+    <script is:inline>
+      function setTheme(document) {
+        const getThemePreference = () => {
+          if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+            return localStorage.getItem("theme")
+          }
+          return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        }
+        const isDark = getThemePreference() === "dark"
+        document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+
+        if (typeof localStorage !== "undefined") {
+          const observer = new MutationObserver(() => {
+            const isDark = document.documentElement.classList.contains("dark")
+            localStorage.setItem("theme", isDark ? "dark" : "light")
+          })
+          observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"],
+          })
+        }
+      }
+
+      setTheme(document)
+
+      document.addEventListener("astro:before-swap", (event) => {
+        // Pass the incoming document to set the theme on it
+        // This fixes the white flash when navigating
+        setTheme(event.newDocument)
+      })
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -122,29 +160,3 @@ const resolvedSchema =
     </div>
   </body>
 </html>
-
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme")
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-  }
-  const isDark = getThemePreference() === "dark"
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark")
-
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("dark")
-      localStorage.setItem("theme", isDark ? "dark" : "light")
-    })
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-  }
-</script><style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    min-height: 100%;
-  }
-</style>

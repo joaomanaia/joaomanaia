@@ -15,7 +15,7 @@ interface ModeToggleProps {
 }
 
 export function ModeToggle({ locale = defaultLocale }: ModeToggleProps) {
-  const [theme, setThemeState] = React.useState<"theme-light" | "dark" | "system">("theme-light")
+  const [theme, setThemeState] = React.useState<"theme-light" | "dark" | "system" | null>(null)
   const t = useTranslations(locale)
 
   React.useEffect(() => {
@@ -24,6 +24,8 @@ export function ModeToggle({ locale = defaultLocale }: ModeToggleProps) {
   }, [])
 
   React.useEffect(() => {
+    if (theme === null) return
+
     const isDark =
       theme === "dark" ||
       (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
@@ -41,9 +43,7 @@ export function ModeToggle({ locale = defaultLocale }: ModeToggleProps) {
         <DropdownMenuItem onClick={() => setThemeState("theme-light")}>
           {t("theme.light")}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setThemeState("dark")}>
-          {t("theme.dark")}
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setThemeState("dark")}>{t("theme.dark")}</DropdownMenuItem>
         <DropdownMenuItem onClick={() => setThemeState("system")}>
           {t("theme.system")}
         </DropdownMenuItem>
