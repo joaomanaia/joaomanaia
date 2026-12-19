@@ -1,6 +1,7 @@
 ---
 const scriptUrl = import.meta.env.UMAMI_SCRIPT_URL || "/orange.js"
 const recorderUrl = import.meta.env.UMAMI_RECORDER_URL || "/yellow.js"
+const recorderHostUrl = import.meta.env.UMAMI_DATA_HOST_URL
 const websiteId = import.meta.env.UMAMI_WEBSITE_ID
 
 // Only render if website ID is provided
@@ -10,6 +11,12 @@ const isConfigured = websiteId
 {isConfigured ? (
   <>
     <script defer src={scriptUrl} data-website-id={websiteId} data-performance="true" is:inline />
-    <script defer src={recorderUrl} data-website-id={websiteId} is:inline />
+    <script
+      defer
+      src={recorderUrl}
+      data-website-id={websiteId}
+      data-host-url={recorderHostUrl}
+      is:inline
+    />
   </>
 ) : null}
