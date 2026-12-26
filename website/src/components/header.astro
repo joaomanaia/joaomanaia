@@ -57,8 +57,8 @@ const homeHref = getLocalizedPath("/", locale)
     </ul>
 
     <div class="flex items-center gap-2">
-      <LanguageToggle client:load currentLocale={locale} />
-      <ModeToggle client:load locale={locale} />
+      <LanguageToggle client:idle currentLocale={locale} />
+      <ModeToggle client:idle locale={locale} />
     </div>
   </nav>
 </header>
