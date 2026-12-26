@@ -21,12 +21,10 @@ const featured = sortProjects(localeProjects.filter((p) => p.data.featured))
 
 <section id="projects">
   <div class="wrapper border-border border-b py-3.5">
-    <span class="mono-label">{t("projects.label")}</span>
+    <span class="mono-label">// {t("projects.label")}</span>
   </div>
 
-  <div
-    class="wrapper border-border flex flex-col gap-6 border-b py-10 md:flex-row md:items-end md:justify-between md:py-14"
-  >
+  <div class="wrapper bg-accent/60 dark:bg-accent/20 border-border flex flex-col gap-6 border-b py-10 md:flex-row md:items-end md:justify-between md:py-14">
     <div>
       <h2 class="text-foreground text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
         {t("projects.heading")}
@@ -46,9 +44,9 @@ const featured = sortProjects(localeProjects.filter((p) => p.data.featured))
     </a>
   </div>
 
-  <div
-    class="wrapper grid grid-cols-1 px-0 md:auto-rows-fr md:grid-cols-2 [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r"
-  >
-    {featured.map((project, i) => <ProjectCard project={project} locale={locale} index={i} />)}
+  <div class="wrapper grid grid-cols-1 px-0 md:auto-rows-fr md:grid-cols-2 [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r">
+    {featured.map((project, i) => (
+      <ProjectCard project={project} locale={locale} index={i} />
+    ))}
   </div>
 </section>

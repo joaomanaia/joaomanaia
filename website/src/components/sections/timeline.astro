@@ -17,49 +17,43 @@ const sorted = sortTimeline(localeEntries)
 
 <section id="timeline">
   <div class="wrapper border-border border-b py-3.5">
-    <span class="mono-label">{t("timeline.label")}</span>
+    <span class="mono-label">// {t("timeline.label")}</span>
   </div>
 
-  <div class="wrapper border-border border-b py-10 md:py-14">
-    <h2
-      class="text-foreground max-w-xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl"
-    >
+  <div class="bg-accent/60 dark:bg-accent/20 wrapper border-border border-b py-10 md:py-14">
+    <h2 class="text-foreground max-w-xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
       {t("timeline.heading")}
     </h2>
-    <p class="text-muted-foreground mt-3 max-w-md text-base">
-      {t("timeline.description")}
-    </p>
+    <p class="text-muted-foreground mt-3 max-w-md text-base">{t("timeline.description")}</p>
   </div>
 
   <div class="divide-border divide-y">
-    {
-      sorted.map((item) => {
-        const slug = extractSlug(item.id)
-        const timelineHref = getLocalizedPath(`/timeline/${slug}`, locale)
+    {sorted.map((item) => {
+      const slug = extractSlug(item.id)
+      const timelineHref = getLocalizedPath(`/timeline/${slug}`, locale)
 
-        return (
-          <div class="wrapper grid grid-cols-1 gap-4 py-10 last:border-b md:grid-cols-[12rem_1fr] md:py-12">
-            <span class="text-muted-foreground pt-1 font-mono text-[11px] tracking-widest uppercase">
-              {item.data.period}
-            </span>
-            <div class="flex flex-col gap-2">
-              <a href={timelineHref} class="group/title inline-block w-fit">
-                <h3 class="text-foreground decoration-border text-xl font-semibold tracking-tight underline-offset-4 group-hover/title:underline">
-                  {item.data.title}
-                </h3>
-              </a>
-              {item.data.subtitle && (
-                <p class="text-muted-foreground font-mono text-[11px] tracking-wide">
-                  {item.data.subtitle}
-                </p>
-              )}
-              <p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
-                {item.data.description}
+      return (
+        <div class="wrapper grid grid-cols-1 gap-4 py-10 last:border-b md:grid-cols-[12rem_1fr] md:py-12">
+          <span class="text-muted-foreground pt-1 font-mono text-[11px] tracking-widest uppercase">
+            {item.data.period}
+          </span>
+          <div class="flex flex-col gap-2">
+            <a href={timelineHref} class="group/title inline-block w-fit">
+              <h3 class="text-foreground decoration-border text-xl font-semibold tracking-tight underline-offset-4 group-hover/title:underline">
+                {item.data.title}
+              </h3>
+            </a>
+            {item.data.subtitle && (
+              <p class="text-muted-foreground font-mono text-[11px] tracking-wide">
+                {item.data.subtitle}
               </p>
-            </div>
+            )}
+            <p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
+              {item.data.description}
+            </p>
           </div>
-        )
-      })
-    }
+        </div>
+      )
+    })}
   </div>
 </section>
