@@ -6,6 +6,7 @@ import { ExternalLinkIcon } from "lucide-react"
 import ProjectCard from "../ProjectCard.astro"
 import { filterProjectsByLocale, sortProjects } from "@/lib/content"
 import { useTranslations, getLocaleFromUrl, type Locale } from "@/i18n"
+import SectionHeader from "./section-header.astro"
 
 interface Props {
   locale?: Locale
@@ -20,9 +21,7 @@ const featured = sortProjects(localeProjects.filter((p) => p.data.featured))
 ---
 
 <section id="projects">
-  <div class="wrapper border-border border-b py-3.5">
-    <span class="mono-label">// {t("projects.label")}</span>
-  </div>
+  <SectionHeader label={t("projects.label")} />
 
   <div class="wrapper bg-accent/60 dark:bg-accent/20 border-border flex flex-col gap-6 border-b py-10 md:flex-row md:items-end md:justify-between md:py-14">
     <div>

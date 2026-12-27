@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 import ProjectCard from "@/components/ProjectCard.astro"
 import { useTranslations, type Locale, defaultLocale } from "@/i18n"
 import { getProjectSchema } from "@/lib/schema"
+import SectionHeader from "@/components/sections/section-header.astro"
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects")
@@ -39,7 +40,9 @@ const projectSchema = getProjectSchema({
   description: project.data.description,
   tags: project.data.tags,
   links: project.data.links,
-  dateCreated: project.data.createdAt ? new Date(project.data.createdAt).toISOString().split("T")[0] : undefined,
+  dateCreated: project.data.createdAt
+    ? new Date(project.data.createdAt).toISOString().split("T")[0]
+    : undefined,
   locale,
 })
 ---
@@ -50,24 +53,18 @@ const projectSchema = getProjectSchema({
   description={project.data.description}
   schema={projectSchema}
 >
-  <div class="wrapper border-border border-b py-3.5">
-    <span class="mono-label">{t("projects.label")}</span>
-  </div>
+  <SectionHeader label={t("projects.label")} />
 
   <div class="wrapper flex grow flex-col items-center border-b py-16 md:py-24 lg:py-32">
     <div class="mb-6 flex flex-wrap gap-2">
-      {
-        project.data.tags.map((tag) => (
-          <span class="text-muted-foreground border-border border px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase">
-            {tag}
-          </span>
-        ))
-      }
+      {project.data.tags.map((tag) => (
+        <span class="text-muted-foreground border-border border px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase">
+          {tag}
+        </span>
+      ))}
     </div>
 
-    <h1
-      class="text-foreground mb-6 text-4xl leading-tight font-semibold tracking-tight md:text-5xl lg:text-6xl"
-    >
+    <h1 class="text-foreground mb-6 text-4xl leading-tight font-semibold tracking-tight md:text-5xl lg:text-6xl">
       {project.data.title}
     </h1>
 
@@ -76,46 +73,38 @@ const projectSchema = getProjectSchema({
     </p>
 
     <div class="flex flex-wrap gap-4">
-      {
-        project.data.links.map((link) => (
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={cn(buttonVariants({ variant: "outlineExpressive" }))}
-            data-umami-event="outbound-link-click"
-            data-umami-event-url={link.url}
-          >
-            <ExternalLinkIcon className="size-3.5" />
-            {link.name}
-          </a>
-        ))
-      }
+      {project.data.links.map((link) => (
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={cn(buttonVariants({ variant: "outlineExpressive" }))}
+          data-umami-event="outbound-link-click"
+          data-umami-event-url={link.url}
+        >
+          <ExternalLinkIcon className="size-3.5" />
+          {link.name}
+        </a>
+      ))}
     </div>
   </div>
 
-  {
-    hasContent && (
-      <div class="wrapper py-12 md:py-16">
-        <div class="prose dark:prose-invert prose-pre:bg-muted/50 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:font-mono prose-code:text-sm max-w-3xl">
-          <Content />
-        </div>
+  {hasContent && (
+    <div class="wrapper py-12 md:py-16">
+      <div class="prose dark:prose-invert prose-pre:bg-muted/50 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:font-mono prose-code:text-sm max-w-3xl">
+        <Content />
       </div>
-    )
-  }
+    </div>
+  )}
 
-  {
-    relatedProjects.length > 0 && (
-      <>
-        <div class="wrapper border-b py-3.5">
-          <span class="mono-label">{t("projects.related")}</span>
-        </div>
-        <div class="wrapper grid grid-cols-1 px-0 md:grid-cols-2 [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r">
-          {relatedProjects.map((related) => (
-            <ProjectCard project={related} locale={locale} showCategoryTag maxTags={3} />
-          ))}
-        </div>
-      </>
-    )
-  }
+  {relatedProjects.length > 0 && (
+    <>
+      <SectionHeader label={t("projects.related")} />
+      <div class="wrapper grid grid-cols-1 px-0 md:grid-cols-2 [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r">
+        {relatedProjects.map((related) => (
+          <ProjectCard project={related} locale={locale} showCategoryTag maxTags={3} />
+        ))}
+      </div>
+    </>
+  )}
 </Layout>

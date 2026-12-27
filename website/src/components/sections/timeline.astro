@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content"
 import { filterTimelineByLocale, sortTimeline, extractSlug } from "@/lib/content"
 import { useTranslations, getLocaleFromUrl, getLocalizedPath, type Locale } from "@/i18n"
+import SectionHeader from "./section-header.astro"
 
 interface Props {
   locale?: Locale
@@ -16,9 +17,7 @@ const sorted = sortTimeline(localeEntries)
 ---
 
 <section id="timeline">
-  <div class="wrapper border-border border-b py-3.5">
-    <span class="mono-label">// {t("timeline.label")}</span>
-  </div>
+  <SectionHeader label={t("timeline.label")} />
 
   <div class="bg-accent/60 dark:bg-accent/20 wrapper border-border border-b py-10 md:py-14">
     <h2 class="text-foreground max-w-xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
