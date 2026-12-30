@@ -10,7 +10,7 @@ routes = [
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/orange.js", "/yellow.js", "/api/send"]
+run_worker_first = ["/orange.js", "/yellow.js", "/api/send", "/api/websites/*/recorder"]
 not_found_handling = "404-page"
 
 [vars]

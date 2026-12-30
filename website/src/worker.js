@@ -4,10 +4,15 @@ const UMAMI_PATHS = {
   "/api/send": "/api/send",
 }
 
+const UMAMI_RECORDER_SETTINGS_PATH =
+  /^\/api\/websites\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/recorder$/i
+
 export default {
   async fetch(request, env) {
     const incomingUrl = new URL(request.url)
-    const upstreamPath = UMAMI_PATHS[incomingUrl.pathname]
+    const upstreamPath =
+      UMAMI_PATHS[incomingUrl.pathname] ??
+      (UMAMI_RECORDER_SETTINGS_PATH.test(incomingUrl.pathname) ? incomingUrl.pathname : null)
 
     if (upstreamPath) {
       const umamiOrigin = env.UMAMI_ORIGIN || "https://umami.joaomanaia.dev"
