@@ -1,0 +1,17 @@
+name = "joaomanaia-website"
+main = "./src/worker.js"
+compatibility_date = "2025-04-01"
+workers_dev = false
+
+routes = [
+  { pattern = "joaomanaia.dev/*", zone_name = "joaomanaia.dev" },
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/orange.js", "/yellow.js", "/api/send"]
+not_found_handling = "404-page"
+
+[vars]
+UMAMI_ORIGIN = "https://umami.joaomanaia.dev"

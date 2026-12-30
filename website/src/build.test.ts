@@ -21,7 +21,7 @@ describe("static build artifacts verification", () => {
     expect(html).toContain("Percurso")
     expect(html).toContain("Projetos")
     expect(html).toContain("Trabalho em Destaque")
-    expect(html).toContain("Percurso Académico e Educacional")
+    expect(html).toContain("Experiência e Educação")
   })
 
   it("generates valid English homepage at /en/index.html", () => {
@@ -36,7 +36,7 @@ describe("static build artifacts verification", () => {
     expect(html).toContain("Timeline")
     expect(html).toContain("Projects")
     expect(html).toContain("Featured Work")
-    expect(html).toContain("Academic &amp; Educational Background")
+    expect(html).toContain("Experience &amp; Education")
   })
 
   it("generates localized Portuguese project pages", () => {
