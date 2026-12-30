@@ -5,6 +5,7 @@ This Astro site is built as static files and served from a Cloudflare Worker. Th
 - `/orange.js` → `https://umami.joaomanaia.dev/script.js`
 - `/yellow.js` → `https://umami.joaomanaia.dev/recorder.js`
 - `/api/send` → `https://umami.joaomanaia.dev/api/send`
+- `/api/record` → `https://umami.joaomanaia.dev/api/record`
 - `/api/websites/<website-id>/recorder` → the same recorder-settings endpoint on Umami
 
 The Umami origin can be changed in `wrangler.toml` if its custom hostname changes. The public website hostname remains `joaomanaia.dev`.

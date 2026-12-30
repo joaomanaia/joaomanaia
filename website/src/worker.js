@@ -2,6 +2,7 @@ const UMAMI_PATHS = {
   "/orange.js": "/script.js",
   "/yellow.js": "/recorder.js",
   "/api/send": "/api/send",
+  "/api/record": "/api/record",
 }
 
 const UMAMI_RECORDER_SETTINGS_PATH =
