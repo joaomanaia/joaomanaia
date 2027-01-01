@@ -49,9 +49,11 @@ const {
 
 const currentLocale = locale ?? getLocaleFromUrl(Astro.url)
 const siteUrl = (Astro.site?.toString() ?? "https://joaomanaia.dev").replace(/\/$/, "")
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl)
-  .toString()
-  .replace(/\/$/, Astro.url.pathname === "/" ? "/" : "")
+const canonicalPath =
+  Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
+    ? Astro.url.pathname
+    : `${Astro.url.pathname}/`
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString()
 const alternateLinks = getAlternateLinks(Astro.url.pathname, siteUrl)
 const defaultOgLocale = currentLocale === "pt" ? "pt_PT" : "en_US"
 

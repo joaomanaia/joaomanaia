@@ -46,12 +46,17 @@ function stripLocalePrefix(pathname: string): string {
 export function getLocalizedPath(path: string, locale: Locale): string {
   const { cleanPath, suffix } = parsePathAndSuffix(path)
   const relativePath = stripLocalePrefix(cleanPath)
+  const localizedPath =
+    locale === defaultLocale
+      ? relativePath
+      : relativePath === "/"
+        ? `/${locale}/`
+        : `/${locale}${relativePath}`
 
-  if (locale === defaultLocale) {
-    return (relativePath === "/" ? "/" : relativePath) + suffix
-  }
+  const canonicalPath =
+    localizedPath === "/" || localizedPath.endsWith("/") ? localizedPath : `${localizedPath}/`
 
-  return (relativePath === "/" ? `/${locale}` : `/${locale}${relativePath}`) + suffix
+  return canonicalPath + suffix
 }
 
 export function switchLocalePath(currentPath: string, targetLocale: Locale): string {
@@ -99,8 +104,10 @@ export function getAlternateLinks(pathname: string, siteUrl: string): AlternateL
   const { cleanPath } = parsePathAndSuffix(pathname)
   const relativePath = stripLocalePrefix(cleanPath)
 
-  const ptHref = `${baseUrl}${relativePath === "/" ? "/" : relativePath}`
-  const enHref = `${baseUrl}/en${relativePath === "/" ? "" : relativePath}`
+  const ptPath = relativePath === "/" ? "/" : `${relativePath}/`
+  const enPath = relativePath === "/" ? "/en/" : `/en${relativePath}/`
+  const ptHref = `${baseUrl}${ptPath}`
+  const enHref = `${baseUrl}${enPath}`
 
   return [
     { rel: "alternate", hreflang: "pt", href: ptHref },

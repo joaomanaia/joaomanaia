@@ -13,8 +13,9 @@ describe("static build artifacts verification", () => {
     const html = fs.readFileSync(path.join(distDir, "index.html"), "utf-8")
     expect(html).toContain('<html lang="pt"')
     expect(html).toContain('property="og:locale" content="pt_PT"')
+
     expect(html).toContain('rel="alternate" hreflang="pt" href="https://joaomanaia.dev/"')
-    expect(html).toContain('rel="alternate" hreflang="en" href="https://joaomanaia.dev/en"')
+    expect(html).toContain('rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/"')
     expect(html).toContain('rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/"')
     expect(html).toContain("Início")
     expect(html).toContain("Sobre")
@@ -28,8 +29,9 @@ describe("static build artifacts verification", () => {
     const html = fs.readFileSync(path.join(distDir, "en/index.html"), "utf-8")
     expect(html).toContain('<html lang="en"')
     expect(html).toContain('property="og:locale" content="en_US"')
+
     expect(html).toContain('rel="alternate" hreflang="pt" href="https://joaomanaia.dev/"')
-    expect(html).toContain('rel="alternate" hreflang="en" href="https://joaomanaia.dev/en"')
+    expect(html).toContain('rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/"')
     expect(html).toContain('rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/"')
     expect(html).toContain("Home")
     expect(html).toContain("About")
@@ -43,14 +45,15 @@ describe("static build artifacts verification", () => {
     const html = fs.readFileSync(path.join(distDir, "projects/fega/index.html"), "utf-8")
     expect(html).toContain('<html lang="pt"')
     expect(html).toContain('property="og:locale" content="pt_PT"')
+
     expect(html).toContain(
-      'rel="alternate" hreflang="pt" href="https://joaomanaia.dev/projects/fega"'
+      'rel="alternate" hreflang="pt" href="https://joaomanaia.dev/projects/fega/"'
     )
     expect(html).toContain(
-      'rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/projects/fega"'
+      'rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/projects/fega/"'
     )
     expect(html).toContain(
-      'rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/projects/fega"'
+      'rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/projects/fega/"'
     )
     expect(html).toContain("Rede social desenvolvida em Next.js")
   })
@@ -59,14 +62,15 @@ describe("static build artifacts verification", () => {
     const html = fs.readFileSync(path.join(distDir, "en/projects/fega/index.html"), "utf-8")
     expect(html).toContain('<html lang="en"')
     expect(html).toContain('property="og:locale" content="en_US"')
+
     expect(html).toContain(
-      'rel="alternate" hreflang="pt" href="https://joaomanaia.dev/projects/fega"'
+      'rel="alternate" hreflang="pt" href="https://joaomanaia.dev/projects/fega/"'
     )
     expect(html).toContain(
-      'rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/projects/fega"'
+      'rel="alternate" hreflang="en" href="https://joaomanaia.dev/en/projects/fega/"'
     )
     expect(html).toContain(
-      'rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/projects/fega"'
+      'rel="alternate" hreflang="x-default" href="https://joaomanaia.dev/projects/fega/"'
     )
     expect(html).toContain("Next.js social network app")
   })
@@ -82,6 +86,6 @@ describe("static build artifacts verification", () => {
     expect(en404).toContain('<html lang="en"')
     expect(en404).toContain("404 - Not Found")
     expect(en404).toContain("Back to Home")
-    expect(en404).toContain('href="/en"')
+    expect(en404).toContain('href="/en/"')
   })
 })

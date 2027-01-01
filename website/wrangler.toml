@@ -5,6 +5,7 @@ workers_dev = false
 
 routes = [
   { pattern = "joaomanaia.dev/*", zone_name = "joaomanaia.dev" },
+  { pattern = "www.joaomanaia.dev/*", zone_name = "joaomanaia.dev" },
 ]
 
 [assets]

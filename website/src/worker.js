@@ -11,6 +11,13 @@ const UMAMI_RECORDER_SETTINGS_PATH =
 export default {
   async fetch(request, env) {
     const incomingUrl = new URL(request.url)
+
+    if (incomingUrl.hostname === "www.joaomanaia.dev") {
+      incomingUrl.hostname = "joaomanaia.dev"
+      incomingUrl.protocol = "https:"
+      return Response.redirect(incomingUrl, 301)
+    }
+
     const upstreamPath =
       UMAMI_PATHS[incomingUrl.pathname] ??
       (UMAMI_RECORDER_SETTINGS_PATH.test(incomingUrl.pathname) ? incomingUrl.pathname : null)

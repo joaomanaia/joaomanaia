@@ -49,8 +49,8 @@ describe("content helpers", () => {
     expect(sorted[1].id).toBe("pt/bachelors")
   })
 
-  it("sorts ongoing (Present) timeline entries before finished ones", () => {
-    const dummyTimeline: any[] = [
+  it("sorts ongoing English and Portuguese timeline entries before finished ones", () => {
+    const englishTimeline: any[] = [
       {
         id: "en/estagio-cmc",
         data: { order: 1, title: "Summer Internship", period: "Jun 2026 — Jul 2026" },
@@ -64,14 +64,7 @@ describe("content helpers", () => {
         data: { order: 2, title: "Bachelor", period: "2022 — 2025" },
       },
     ]
-
-    const sorted = sortTimeline(dummyTimeline)
-
-    expect(sorted.map((t) => t.id)).toEqual(["en/masters", "en/estagio-cmc", "en/bachelors"])
-  })
-
-  it("sorts ongoing (Presente) timeline entries before finished ones", () => {
-    const dummyTimeline: any[] = [
+    const portugueseTimeline: any[] = [
       {
         id: "pt/estagio-cmc",
         data: { order: 1, title: "Estágio", period: "Jun 2026 — Jul 2026" },
@@ -82,9 +75,15 @@ describe("content helpers", () => {
       },
     ]
 
-    const sorted = sortTimeline(dummyTimeline)
-
-    expect(sorted.map((t) => t.id)).toEqual(["pt/masters", "pt/estagio-cmc"])
+    expect(sortTimeline(englishTimeline).map((entry) => entry.id)).toEqual([
+      "en/masters",
+      "en/estagio-cmc",
+      "en/bachelors",
+    ])
+    expect(sortTimeline(portugueseTimeline).map((entry) => entry.id)).toEqual([
+      "pt/masters",
+      "pt/estagio-cmc",
+    ])
   })
 
   it("sorts projects by priority, updatedAt/createdAt, and id", () => {
